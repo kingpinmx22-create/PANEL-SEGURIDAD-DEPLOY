@@ -196,42 +196,65 @@ export class DomainMonitorService {
   }
 
   /**
-   * Scan domain for ZIP files
+   * Stealth User-Agent Rotation
+   */
+  private getRandomUserAgent(): string {
+    const userAgents = [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:123.0) Gecko/20100101 Firefox/123.0",
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.3.1 Mobile/15E148 Safari/604.1"
+    ];
+    return userAgents[Math.floor(Math.random() * userAgents.length)];
+  }
+
+  /**
+   * Stealth Request Headers
+   */
+  private getStealthHeaders(domain: string) {
+    return {
+      "User-Agent": this.getRandomUserAgent(),
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
+      "Accept-Language": "en-US,en;q=0.9",
+      "Accept-Encoding": "gzip, deflate, br",
+      "Referer": `https://www.google.com/search?q=${encodeURIComponent(domain)}`,
+      "DNT": "1",
+      "Connection": "keep-alive",
+      "Upgrade-Insecure-Requests": "1",
+      "Sec-Fetch-Dest": "document",
+      "Sec-Fetch-Mode": "navigate",
+      "Sec-Fetch-Site": "cross-site",
+      "Cache-Control": "max-age=0"
+    };
+  }
+
+  /**
+   * Scan domain for ZIP files with Stealth Mode
    */
   private async scanForZipFiles(monitoringId: number, domain: string): Promise<void> {
     const db = await getDb();
     if (!db) return;
 
     try {
-      // Common locations where ZIP files might be found
       const commonPaths = [
-        "/downloads/",
-        "/files/",
-        "/uploads/",
-        "/backup/",
-        "/backups/",
-        "/archive/",
-        "/archives/",
-        "/data/",
-        "/export/",
-        "/exports/",
-        "/build/",
-        "/dist/",
-        "/release/",
-        "/releases/",
-        "/.zip",
-        "/file.zip",
-        "/backup.zip",
-        "/archive.zip",
-        "/data.zip",
+        "/downloads/", "/files/", "/uploads/", "/backup/", "/backups/",
+        "/archive/", "/archives/", "/data/", "/export/", "/exports/",
+        "/build/", "/dist/", "/release/", "/releases/", "/.zip",
+        "/file.zip", "/backup.zip", "/archive.zip", "/data.zip",
       ];
 
       for (const pathSegment of commonPaths) {
+        // Random delay to avoid pattern detection (Jitter)
+        const jitter = Math.floor(Math.random() * 3000) + 1000; // 1-4 seconds
+        await new Promise(resolve => setTimeout(resolve, jitter));
+
         const url = `https://${domain}${pathSegment}`;
 
         try {
           const response = await axios.head(url, {
-            timeout: 5000,
+            timeout: 8000,
+            headers: this.getStealthHeaders(domain),
             validateStatus: (status) => status < 500,
           });
 
@@ -291,10 +314,11 @@ export class DomainMonitorService {
     const extractPath = path.join(this.tempDir, `${zipFileId}`);
 
     try {
-      // Download ZIP file
+      // Download ZIP file with Stealth Headers
       const response = await axios.get(zipUrl, {
         responseType: "stream",
-        timeout: 30000,
+        timeout: 60000,
+        headers: this.getStealthHeaders(domain),
       });
 
       await pipeline(response.data, createWriteStream(zipPath));
