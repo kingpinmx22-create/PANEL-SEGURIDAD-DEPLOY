@@ -1,0 +1,138 @@
+# Terminal Full Output
+# Terminal: install_deps
+# Command: cd /home/ubuntu && pnpm add adm-zip
+# PID: 5102
+# Timestamp: 2026-03-05_11-30-56.164591
+# Original Length: 9375 characters
+# ----------------------------------------
+
+Progress: resolved [96m0[39m, reused [96m1[39m, downloaded [96m0[39m, added [96m0[39m
+[1A[33m[39m
+[33m   ╭───────────────────────────────────────────────────────────────────╮[39m
+   [33m│[39m                                                                   [33m│[39m
+   [33m│[39m                Update available! [31m10.4.1[39m → [32m10.30.3[39m.                [33m│[39m
+   [33m│[39m   [35mChangelog:[39m https://github.com/pnpm/pnpm/releases/tag/v10.30.3   [33m│[39m
+   [33m│[39m                 Run "[35mpnpm self-update[39m" to update.                 [33m│[39m
+   [33m│[39m                                                                   [33m│[39m
+[33m   ╰───────────────────────────────────────────────────────────────────╯[39m
+[33m[39m
+Progress: resolved [96m0[39m, reused [96m1[39m, downloaded [96m0[39m, added [96m0[39m
+[1AProgress: resolved [96m49[39m, reused [96m48[39m, downloaded [96m0[39m, added [96m0[39m
+[1AProgress: resolved [96m69[39m, reused [96m49[39m, downloaded [96m19[39m, added [96m0[39m
+[1AProgress: resolved [96m79[39m, reused [96m49[39m, downloaded [96m29[39m, added [96m0[39m
+[1AProgress: resolved [96m88[39m, reused [96m49[39m, downloaded [96m39[39m, added [96m0[39m
+[1AProgress: resolved [96m89[39m, reused [96m49[39m, downloaded [96m40[39m, added [96m0[39m
+[1AProgress: resolved [96m93[39m, reused [96m49[39m, downloaded [96m44[39m, added [96m0[39m
+[1AProgress: resolved [96m93[39m, reused [96m49[39m, downloaded [96m45[39m, added [96m0[39m
+[1AProgress: resolved [96m220[39m, reused [96m164[39m, downloaded [96m45[39m, added [96m0[39m
+[1AProgress: resolved [96m314[39m, reused [96m229[39m, downloaded [96m69[39m, added [96m0[39m
+[1AProgress: resolved [96m342[39m, reused [96m229[39m, downloaded [96m97[39m, added [96m0[39m
+Downloading [97mmermaid@11.12.2[39m: [96m0.00 B[39m/[96m14.39 MB[39m
+[1ADownloading [97mmermaid@11.12.2[39m: [96m15.78 kB[39m/[96m14.39 MB[39m
+[2AProgress: resolved [96m359[39m, reused [96m229[39m, downloaded [96m114[39m, added [96m0[39m
+[1B[2AProgress: resolved [96m422[39m, reused [96m262[39m, downloaded [96m144[39m, added [96m0[39m
+[1B[2AProgress: resolved [96m472[39m, reused [96m275[39m, downloaded [96m171[39m, added [96m0[39m
+[1B[1ADownloading [97mmermaid@11.12.2[39m: [96m14.10 MB[39m/[96m14.39 MB[39m
+[2AProgress: resolved [96m507[39m, reused [96m277[39m, downloaded [96m173[39m, added [96m0[39m
+[1B[2AProgress: resolved [96m542[39m, reused [96m297[39m, downloaded [96m177[39m, added [96m0[39m
+[1B[2ADownloading [97mmermaid@11.12.2[39m: [96m14.39 MB[39m/[96m14.39 MB[39m, done
+Progress: resolved [96m542[39m, reused [96m297[39m, downloaded [96m177[39m, added [96m0[39m
+[1AProgress: resolved [96m632[39m, reused [96m327[39m, downloaded [96m187[39m, added [96m0[39m
+[1AProgress: resolved [96m703[39m, reused [96m356[39m, downloaded [96m210[39m, added [96m0[39m
+[1AProgress: resolved [96m721[39m, reused [96m358[39m, downloaded [96m227[39m, added [96m0[39m
+[1AProgress: resolved [96m721[39m, reused [96m358[39m, downloaded [96m228[39m, added [96m0[39m
+[1AProgress: resolved [96m827[39m, reused [96m453[39m, downloaded [96m238[39m, added [96m0[39m
+[1AProgress: resolved [96m862[39m, reused [96m487[39m, downloaded [96m239[39m, added [96m0[39m
+[1AProgress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m0[39m
+[1A[43m[30m WARN [39m[49m [31m3 deprecated subdependencies found:[39m @esbuild-kit/core-utils@3.3.2, @esbuild-kit/esm-loader@2.6.5, hast@1.0.0
+Progress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m0[39m
+[1APackages: [32m+776[39m
+[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m
+Progress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m0[39m
+[1AProgress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m1[39m
+[1AProgress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m354[39m
+[1AProgress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m639[39m
+[1AProgress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m775[39m
+[1AProgress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m776[39m, done
+[43m[30m WARN [39m[49m Issues with peer dependencies found
+[0m.[0m
+└─┬ @builder.io/vite-plugin-jsx-loc [90m0.1.1[39m
+  └── [93m✕ unmet peer[39m vite@"^4.0.0 || ^5.0.0": found 7.3.1
+[96mdependencies:[39m
+[32m+[39m @ai-sdk/openai [90m3.0.12[39m
+[32m+[39m @ai-sdk/react [90m3.0.40[39m
+[32m+[39m @aws-sdk/client-s3 [90m3.970.0[39m
+[32m+[39m @aws-sdk/s3-request-presigner [90m3.970.0[39m
+[32m+[39m @hookform/resolvers [90m5.2.2[39m
+[32m+[39m @radix-ui/react-accordion [90m1.2.12[39m
+[32m+[39m @radix-ui/react-alert-dialog [90m1.1.15[39m
+[32m+[39m @radix-ui/react-aspect-ratio [90m1.1.8[39m
+[32m+[39m @radix-ui/react-avatar [90m1.1.11[39m
+[32m+[39m @radix-ui/react-checkbox [90m1.3.3[39m
+[32m+[39m @radix-ui/react-collapsible [90m1.1.12[39m
+[32m+[39m @radix-ui/react-context-menu [90m2.2.16[39m
+[32m+[39m @radix-ui/react-dialog [90m1.1.15[39m
+[32m+[39m @radix-ui/react-dropdown-menu [90m2.1.16[39m
+[32m+[39m @radix-ui/react-hover-card [90m1.1.15[39m
+[32m+[39m @radix-ui/react-label [90m2.1.8[39m
+[32m+[39m @radix-ui/react-menubar [90m1.1.16[39m
+[32m+[39m @radix-ui/react-navigation-menu [90m1.2.14[39m
+[32m+[39m @radix-ui/react-popover [90m1.1.15[39m
+[32m+[39m @radix-ui/react-progress [90m1.1.8[39m
+[32m+[39m @radix-ui/react-radio-group [90m1.3.8[39m
+[32m+[39m @radix-ui/react-scroll-area [90m1.2.10[39m
+[32m+[39m @radix-ui/react-select [90m2.2.6[39m
+[32m+[39m @radix-ui/react-separator [90m1.1.8[39m
+[32m+[39m @radix-ui/react-slider [90m1.3.6[39m
+[32m+[39m @radix-ui/react-slot [90m1.2.4[39m
+[32m+[39m @radix-ui/react-switch [90m1.2.6[39m
+[32m+[39m @radix-ui/react-tabs [90m1.1.13[39m
+[32m+[39m @radix-ui/react-toggle [90m1.1.10[39m
+[32m+[39m @radix-ui/react-toggle-group [90m1.1.11[39m
+[32m+[39m @radix-ui/react-tooltip [90m1.2.8[39m
+[32m+[39m @streamdown/code [90m1.0.2[39m
+[32m+[39m @streamdown/mermaid [90m1.0.2[39m
+[32m+[39m @tanstack/react-query [90m5.90.17[39m
+[32m+[39m @trpc/client [90m11.8.1[39m
+[32m+[39m @trpc/react-query [90m11.8.1[39m
+[32m+[39m @trpc/server [90m11.8.1[39m
+[32m+[39m adm-zip [90m0.5.16[39m
+[32m+[39m ai [90m6.0.38[39m
+[32m+[39m axios [90m1.13.2[39m
+[32m+[39m class-variance-authority [90m0.7.1[39m
+[32m+[39m clsx [90m2.1.1[39m
+[32m+[39m cmdk [90m1.1.1[39m
+[32m+[39m cookie [90m1.1.1[39m
+[32m+[39m date-fns [90m4.1.0[39m
+[32m+[39m dotenv [90m17.2.3[39m
+[32m+[39m drizzle-orm [90m0.44.7[39m
+[32m+[39m embla-carousel-react [90m8.6.0[39m
+[32m+[39m express [90m4.22.1[39m
+[32m+[39m framer-motion [90m12.26.2[39m
+[32m+[39m input-otp [90m1.4.2[39m
+[32m+[39m jose [90m6.1.0[39m
+[32m+[39m lucide-react [90m0.453.0[39m
+[32m+[39m mysql2 [90m3.16.1[39m
+[32m+[39m nanoid [90m5.1.6[39m
+[32m+[39m next-themes [90m0.4.6[39m
+[32m+[39m node-html-parser [90m7.1.0[39m
+[32m+[39m react [90m19.2.3[39m
+[32m+[39m react-day-picker [90m9.13.0[39m
+[32m+[39m react-dom [90m19.2.3[39m
+[32m+[39m react-hook-form [90m7.71.1[39m
+[32m+[39m react-resizable-panels [90m3.0.6[39m
+[32m+[39m recharts [90m2.15.4[39m
+[32m+[39m sonner [90m2.0.7[39m
+[32m+[39m streamdown [90m1.6.11[39m
+[32m+[39m superjson [90m1.13.3[39m
+[32m+[39m tailwind-merge [90m3.4.0[39m
+[32m+[39m tailwindcss-animate [90m1.0.7[39m
+[32m+[39m vaul [90m1.1.2[39m
+[32m+[39m wouter [90m3.7.1[39m
+[32m+[39m zod [90m4.3.5[39m
+[96mdevDependencies:[39m
+[32m+[39m @builder.io/vite-plugin-jsx-loc [90m0.1.1[39m[33m already in devDependencies, was not moved to dependencies.[39m
+[32m+[39m @tailwindcss/typography [90m0.5.19[39m[33m already in devDependencies, was not moved to dependencies.[39m
+[32m+[39m @tailwindcss/vite [90m4.1.18[39m[33m already in devDependencies, was not moved to dependencies.[39m
+[32m+[39m @types/express [90m4.17.21[39m[33m already in devDependencies, was not moved to dependencies.[39m
+[32m+[39m @types/google.map

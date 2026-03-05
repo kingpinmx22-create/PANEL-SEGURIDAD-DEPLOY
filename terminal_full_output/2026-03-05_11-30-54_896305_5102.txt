@@ -1,0 +1,53 @@
+# Terminal Full Output
+# Terminal: install_deps
+# Command: cd /home/ubuntu && pnpm add adm-zip
+# PID: 5102
+# Timestamp: 2026-03-05_11-30-54.896305
+# Original Length: 5039 characters
+# ----------------------------------------
+
+Progress: resolved [96m0[39m, reused [96m1[39m, downloaded [96m0[39m, added [96m0[39m
+[1A[33m[39m
+[33m   ╭───────────────────────────────────────────────────────────────────╮[39m
+   [33m│[39m                                                                   [33m│[39m
+   [33m│[39m                Update available! [31m10.4.1[39m → [32m10.30.3[39m.                [33m│[39m
+   [33m│[39m   [35mChangelog:[39m https://github.com/pnpm/pnpm/releases/tag/v10.30.3   [33m│[39m
+   [33m│[39m                 Run "[35mpnpm self-update[39m" to update.                 [33m│[39m
+   [33m│[39m                                                                   [33m│[39m
+[33m   ╰───────────────────────────────────────────────────────────────────╯[39m
+[33m[39m
+Progress: resolved [96m0[39m, reused [96m1[39m, downloaded [96m0[39m, added [96m0[39m
+[1AProgress: resolved [96m49[39m, reused [96m48[39m, downloaded [96m0[39m, added [96m0[39m
+[1AProgress: resolved [96m69[39m, reused [96m49[39m, downloaded [96m19[39m, added [96m0[39m
+[1AProgress: resolved [96m79[39m, reused [96m49[39m, downloaded [96m29[39m, added [96m0[39m
+[1AProgress: resolved [96m88[39m, reused [96m49[39m, downloaded [96m39[39m, added [96m0[39m
+[1AProgress: resolved [96m89[39m, reused [96m49[39m, downloaded [96m40[39m, added [96m0[39m
+[1AProgress: resolved [96m93[39m, reused [96m49[39m, downloaded [96m44[39m, added [96m0[39m
+[1AProgress: resolved [96m93[39m, reused [96m49[39m, downloaded [96m45[39m, added [96m0[39m
+[1AProgress: resolved [96m220[39m, reused [96m164[39m, downloaded [96m45[39m, added [96m0[39m
+[1AProgress: resolved [96m314[39m, reused [96m229[39m, downloaded [96m69[39m, added [96m0[39m
+[1AProgress: resolved [96m342[39m, reused [96m229[39m, downloaded [96m97[39m, added [96m0[39m
+Downloading [97mmermaid@11.12.2[39m: [96m0.00 B[39m/[96m14.39 MB[39m
+[1ADownloading [97mmermaid@11.12.2[39m: [96m15.78 kB[39m/[96m14.39 MB[39m
+[2AProgress: resolved [96m359[39m, reused [96m229[39m, downloaded [96m114[39m, added [96m0[39m
+[1B[2AProgress: resolved [96m422[39m, reused [96m262[39m, downloaded [96m144[39m, added [96m0[39m
+[1B[2AProgress: resolved [96m472[39m, reused [96m275[39m, downloaded [96m171[39m, added [96m0[39m
+[1B[1ADownloading [97mmermaid@11.12.2[39m: [96m14.10 MB[39m/[96m14.39 MB[39m
+[2AProgress: resolved [96m507[39m, reused [96m277[39m, downloaded [96m173[39m, added [96m0[39m
+[1B[2AProgress: resolved [96m542[39m, reused [96m297[39m, downloaded [96m177[39m, added [96m0[39m
+[1B[2ADownloading [97mmermaid@11.12.2[39m: [96m14.39 MB[39m/[96m14.39 MB[39m, done
+Progress: resolved [96m542[39m, reused [96m297[39m, downloaded [96m177[39m, added [96m0[39m
+[1AProgress: resolved [96m632[39m, reused [96m327[39m, downloaded [96m187[39m, added [96m0[39m
+[1AProgress: resolved [96m703[39m, reused [96m356[39m, downloaded [96m210[39m, added [96m0[39m
+[1AProgress: resolved [96m721[39m, reused [96m358[39m, downloaded [96m227[39m, added [96m0[39m
+[1AProgress: resolved [96m721[39m, reused [96m358[39m, downloaded [96m228[39m, added [96m0[39m
+[1AProgress: resolved [96m827[39m, reused [96m453[39m, downloaded [96m238[39m, added [96m0[39m
+[1AProgress: resolved [96m862[39m, reused [96m487[39m, downloaded [96m239[39m, added [96m0[39m
+[1AProgress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m0[39m
+[1A[43m[30m WARN [39m[49m [31m3 deprecated subdependencies found:[39m @esbuild-kit/core-utils@3.3.2, @esbuild-kit/esm-loader@2.6.5, hast@1.0.0
+Progress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m0[39m
+[1APackages: [32m+776[39m
+[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m[32m+[39m
+Progress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m0[39m
+[1AProgress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m1[39m
+[1AProgress: resolved [96m912[39m, reused [96m537[39m, downloaded [96m239[39m, added [96m354[39m
