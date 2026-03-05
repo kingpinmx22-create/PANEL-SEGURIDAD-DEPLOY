@@ -33,14 +33,17 @@ export class DomainMonitorService {
   }
 
   private getAIProvider() {
-    const baseURL = ENV.forgeApiUrl.endsWith("/v1")
-      ? ENV.forgeApiUrl
-      : `${ENV.forgeApiUrl}/v1`;
+    // Prioritize User's OpenAI API Key if available
+    const apiKey = process.env.OPENAI_API_KEY || ENV.forgeApiKey;
+    const baseURL = process.env.OPENAI_API_KEY 
+      ? "https://api.openai.com/v1" 
+      : (ENV.forgeApiUrl.endsWith("/v1") ? ENV.forgeApiUrl : `${ENV.forgeApiUrl}/v1`);
 
     return createOpenAI({
       baseURL,
-      apiKey: ENV.forgeApiKey,
-      fetch: createPatchedFetch(fetch),
+      apiKey,
+      // Only use patched fetch if using the default Forge API
+      fetch: process.env.OPENAI_API_KEY ? undefined : createPatchedFetch(fetch),
     });
   }
 
