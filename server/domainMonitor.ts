@@ -5,20 +5,19 @@ import {
   extractedFiles,
   securityAlerts,
   monitoringReports,
-  InsertDomainMonitoring,
-  InsertDetectedZipFile,
-  InsertExtractedFile,
-  InsertSecurityAlert,
-  InsertMonitoringReport,
 } from "../drizzle/schema";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import axios from "axios";
 import * as crypto from "crypto";
 import * as fs from "fs";
 import * as path from "path";
-import * as zlib from "zlib";
-import { createReadStream, createWriteStream } from "fs";
+import { createWriteStream } from "fs";
 import { pipeline } from "stream/promises";
+import { generateText } from "ai";
+import { createOpenAI } from "@ai-sdk/openai";
+import { ENV } from "./_core/env";
+import { createPatchedFetch } from "./_core/patchedFetch";
+import { storagePut } from "./storage";
 
 /**
  * Domain Monitor Service - 24/7 Continuous Monitoring
@@ -31,6 +30,46 @@ export class DomainMonitorService {
 
   private constructor() {
     this.ensureTempDir();
+  }
+
+  private getAIProvider() {
+    const baseURL = ENV.forgeApiUrl.endsWith("/v1")
+      ? ENV.forgeApiUrl
+      : `${ENV.forgeApiUrl}/v1`;
+
+    return createOpenAI({
+      baseURL,
+      apiKey: ENV.forgeApiKey,
+      fetch: createPatchedFetch(fetch),
+    });
+  }
+
+  /**
+   * AI-powered analysis of sensitive files
+   */
+  private async analyzeWithAI(filename: string, content: string): Promise<{
+    riskLevel: "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
+    summary: string;
+    isSensitive: boolean;
+  }> {
+    try {
+      const openai = this.getAIProvider();
+      const { text } = await generateText({
+        model: openai.chat("gpt-4o"),
+        system: "You are an expert Security Software Engineer. Analyze the provided file content for security risks, credentials, or sensitive data. Return a JSON object with: riskLevel (CRITICAL, HIGH, MEDIUM, LOW), summary (brief explanation), and isSensitive (boolean).",
+        prompt: `File: ${filename}\nContent (first 5KB):\n${content.substring(0, 5000)}`,
+      });
+
+      // Simple JSON extraction from AI response
+      const match = text.match(/\{.*\}/s);
+      if (match) {
+        return JSON.parse(match[0]);
+      }
+      return { riskLevel: "LOW", summary: "AI analysis failed to parse", isSensitive: false };
+    } catch (error) {
+      console.error("[AI Analysis Error]:", error);
+      return { riskLevel: "LOW", summary: "AI analysis error", isSensitive: false };
+    }
   }
 
   static getInstance(): DomainMonitorService {
@@ -283,7 +322,32 @@ export class DomainMonitorService {
           sensitiveCount++;
         }
 
-        // Store extracted file
+        // AI-Powered Deep Analysis for sensitive files
+        let aiSummary = "";
+        let finalRiskLevel = riskLevel;
+        let finalIsSensitive = isSensitive;
+
+        if (isSensitive || fileType !== "other") {
+          const aiResult = await this.analyzeWithAI(filename, fileContent);
+          aiSummary = aiResult.summary;
+          finalRiskLevel = aiResult.riskLevel;
+          finalIsSensitive = aiResult.isSensitive || isSensitive;
+        }
+
+        // Permanent Storage for Download
+        let permanentUrl = "";
+        try {
+          const uploadResult = await storagePut(
+            `monitors/${domain}/${zipFileId}/${filename}`,
+            entry.getData(),
+            this.getContentType(fileExtension)
+          );
+          permanentUrl = uploadResult.url;
+        } catch (storageError) {
+          console.error(`[Storage Error] Failed to upload ${filename}:`, storageError);
+        }
+
+        // Store extracted file with AI insights and Download URL
         const result = await db.insert(extractedFiles).values({
           zipFileId,
           domain,
@@ -293,26 +357,26 @@ export class DomainMonitorService {
           fileHash,
           filePath: entry.name,
           fileContent: fileContent.substring(0, 5000), // Store first 5KB
-          isSensitive: isSensitive ? 1 : 0,
-          sensitivityReason,
+          isSensitive: finalIsSensitive ? 1 : 0,
+          sensitivityReason: aiSummary || sensitivityReason,
           fileType,
-          riskLevel,
+          riskLevel: finalRiskLevel,
         });
 
         const extractedFileId = (result as any).insertId;
 
         // Create security alert if sensitive
-        if (isSensitive) {
+        if (finalIsSensitive) {
           const alertType = this.getAlertType(fileType);
           await db.insert(securityAlerts).values({
             domain,
             extractedFileId,
             alertType,
-            severity: riskLevel,
-            description: `Sensitive file detected: ${filename}`,
+            severity: finalRiskLevel,
+            description: `[AI ALERT] ${aiSummary || `Sensitive file detected: ${filename}`}`,
             filename,
             filePath: entry.name,
-            details: sensitivityReason,
+            details: `Download URL: ${permanentUrl}\n\nAI Analysis: ${aiSummary}`,
             notificationSent: 0,
           });
         }
@@ -528,6 +592,20 @@ export class DomainMonitorService {
   /**
    * Get alert type based on file type
    */
+  private getContentType(extension: string): string {
+    const types: Record<string, string> = {
+      ".key": "application/x-iwork-keynote-sffkey",
+      ".cer": "application/pkix-cert",
+      ".crt": "application/x-x509-ca-cert",
+      ".pem": "application/x-pem-file",
+      ".txt": "text/plain",
+      ".sql": "application/sql",
+      ".json": "application/json",
+      ".zip": "application/zip",
+    };
+    return types[extension] || "application/octet-stream";
+  }
+
   private getAlertType(
     fileType: string
   ): "private_key_detected" | "certificate_detected" | "sensitive_text_detected" | "config_file_detected" | "database_dump_detected" | "source_code_detected" {
