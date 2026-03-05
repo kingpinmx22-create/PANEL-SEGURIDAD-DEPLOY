@@ -11,6 +11,7 @@
       "config": { "distDir": "dist" }
     }
   ],
+  "installCommand": "pnpm install --no-frozen-lockfile",
   "routes": [
     {
       "src": "/api/(.*)",
